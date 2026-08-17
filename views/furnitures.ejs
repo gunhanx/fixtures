@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <!-- basic -->
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <!-- mobile metas -->
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+      <!-- site metas -->
+      <title>Furnitures</title>
+      <meta name="keywords" content="">
+      <meta name="description" content="">
+      <meta name="author" content="">
+      <!-- bootstrap css -->
+      <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css">
+      <!-- style css -->
+      <link rel="stylesheet" type="text/css" href="/css/style.css">
+      <!-- Responsive-->
+      <link rel="stylesheet" href="/css/responsive.css">
+      <!-- fonts -->
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Sen:wght@400;700;800&display=swap" rel="stylesheet">
+      <!-- Scrollbar Custom CSS -->
+      <link rel="stylesheet" href="/css/jquery.mCustomScrollbar.min.css">
+      <!-- Tweaks for older IEs-->
+      <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+      <!-- owl stylesheets -->
+      <link href="https://fonts.googleapis.com/css?family=Great+Vibes|Poppins:400,700&display=swap&subset=latin-ext" rel="stylesheet">
+      <link rel="stylesheet" href="/css/owl.carousel.min.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" media="screen">
+   </head>
+   <body>
+      <div class="header_section">
+         <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+               <a class="navbar-brand" href="/"><img src="/images/logo.png"></a>
+               <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+               <span class="navbar-toggler-icon"></span>
+               </button>
+               <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                  <ul class="navbar-nav ml-auto">
+                     <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                     </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="/about">About</a>
+                     </li>
+                     <li class="nav-item active">
+                        <a class="nav-link" href="/furnitures">Furnitures</a>
+                     </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="/contact">Contact Us</a>
+                     </li>
+                     <%- include('partials/auth-links', { itemClass: 'nav-item', linkClass: 'nav-link', nameClass: 'nav-link nav_user_name' }) %>
+                  </ul>
+                  <form class="form-inline my-2 my-lg-0">
+                     <div class="call_text">
+                        <ul>
+                           <li><a href="#"><i class="fa fa-phone" aria-hidden="true"></i><span class="padding_left_15">Call : +01 1234567890</span></a></li>
+                           <li><a href="#"><i class="fa fa-map-marker" aria-hidden="true"></i><span class="padding_left_15">Loram ipusm</span></a></li>
+                        </ul>
+                     </div>
+                  </form>
+               </div>
+            </nav>
+            <div class="custome_menu">
+               <ul>
+                  <li class="active"><a href="/">Home</a></li>
+                  <li><a href="/about">About</a></li>
+                  <li class="active"><a href="/furnitures">Furnitures</a></li>
+                  <li><a href="/contact">Contact Us</a></li>
+                  <%- include('partials/auth-links', { itemClass: '', linkClass: '', nameClass: 'nav_user_name' }) %>
+                  <li><a href="#"><i class="fa fa-search" aria-hidden="true"></i></a></li>
+               </ul>
+            </div>
+         </div>
+      </div>
+      <!-- header section end -->
+      <!-- furnitures section start -->
+      <div class="furnitures_section furnitures_page layout_padding">
+         <div class="container">
+            <div class="row">
+               <div class="col-sm-12">
+                  <h1 class="furnitures_taital">Our Furnitures Work</h1>
+                  <p class="furnitures_text">reader will be distracted by the readable content of a page when looking at its layout. </p>
+               </div>
+            </div>
+            <form action="/furnitures" method="GET" class="furniture_filters">
+               <div class="furniture_filter_field furniture_filter_field--search">
+                  <label for="furniture-search">Search furniture</label>
+                  <input
+                     type="search"
+                     id="furniture-search"
+                     name="search"
+                     value="<%= search %>"
+                     placeholder="Name, description or category"
+                  >
+               </div>
+               <div class="furniture_filter_field">
+                  <label for="furniture-category">Category</label>
+                  <select id="furniture-category" name="category">
+                     <option value="">All</option>
+                     <% categories.forEach((category) => { %>
+                        <option value="<%= category %>" <%= selectedCategory === category ? 'selected' : '' %>><%= category %></option>
+                     <% }); %>
+                  </select>
+               </div>
+               <div class="furniture_filter_actions">
+                  <button type="submit" class="furniture_filter_button">Search / Filter</button>
+                  <a href="/furnitures" class="furniture_filter_clear">Clear Filters</a>
+               </div>
+            </form>
+            <div class="furnitures_section_2">
+               <% if (furnitures.length === 0) { %>
+                  <p class="furnitures_text furniture_empty"><%= search || selectedCategory ? 'No furniture found.' : 'No furniture available yet.' %></p>
+               <% } else { %>
+                  <div class="furniture_grid">
+                     <% furnitures.forEach((furniture) => { %>
+                        <% const reservedByCurrentUser = Boolean(
+                           user &&
+                           furniture.reservedBy &&
+                           furniture.reservedBy.toString() === user.id
+                        ); %>
+                        <article class="furniture_card">
+                           <div class="furniture_card_image">
+                              <img src="<%= furniture.image %>" alt="<%= furniture.name %>">
+                           </div>
+                           <div class="furniture_card_body">
+                              <h3 class="furniture_card_title"><%= furniture.name %></h3>
+                              <p class="furniture_card_category"><%= furniture.category %></p>
+                              <p class="furniture_card_description"><%= furniture.description %></p>
+                              <p class="furniture_card_price">$<%= Number(furniture.price).toFixed(2) %></p>
+                              <div class="furniture_reservation_actions">
+                                 <span class="furniture_status furniture_status--<%= furniture.isReserved ? 'reserved' : 'available' %>">
+                                    <% if (furniture.isReserved) { %>
+                                       <%= reservedByCurrentUser ? 'Reserved by you' : 'Reserved' %>
+                                    <% } else { %>
+                                       Available
+                                    <% } %>
+                                 </span>
+
+                                 <% if (!furniture.isReserved && user) { %>
+                                    <form action="/furnitures/<%= furniture._id %>/reserve" method="POST" class="furniture_reservation_form">
+                                       <button type="submit" class="furniture_reserve_button">Reserve</button>
+                                    </form>
+                                 <% } else if (!furniture.isReserved) { %>
+                                    <a href="/login" class="furniture_login_notice">Login to reserve</a>
+                                 <% } else if (reservedByCurrentUser) { %>
+                                    <form action="/furnitures/<%= furniture._id %>/cancel-reservation" method="POST" class="furniture_reservation_form">
+                                       <button type="submit" class="furniture_cancel_button">Cancel Reservation</button>
+                                    </form>
+                                 <% } %>
+                              </div>
+                           </div>
+                        </article>
+                     <% }); %>
+                  </div>
+               <% } %>
+            </div>
+         </div>
+      </div>
+      <!-- furnitures section end -->
+      <!-- footer section start -->
+      <div class="footer_section layout_padding margin_top90">
+         <div class="container">
+            <div class="footer_menu">
+               <ul>
+                  <li><a href="/">HOME</a></li>
+                  <li><a href="/about">About</a></li>
+                  <li class="active"><a href="/furnitures">Furnitures</a></li>
+                  <li><a href="/contact">contact Us</a></li>
+               </ul>
+            </div>
+            <div class="social_icon">
+               <ul>
+                  <li><a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+                  <li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+                  <li><a href="#"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
+                  <li><a href="#"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
+               </ul>
+            </div>
+         </div>
+      </div>
+      <!-- footer section end -->
+      <!-- copyright section start -->
+      <div class="copyright_section">
+         <div class="container">
+            <p class="copyright_text">2020 All Rights Reserved. Design by <a href="https://html.design">Free Html Templates</a></p>
+         </div>
+      </div>
+      <!-- copyright section end -->
+      <!-- Javascript files-->
+      <script src="/js/jquery.min.js"></script>
+      <script src="/js/popper.min.js"></script>
+      <script src="/js/bootstrap.bundle.min.js"></script>
+      <script src="/js/jquery-3.0.0.min.js"></script>
+      <script src="/js/plugin.js"></script>
+      <!-- sidebar -->
+      <script src="/js/jquery.mCustomScrollbar.concat.min.js"></script>
+      <script src="/js/custom.js"></script>
+      <!-- javascript --> 
+      <script>
+         $(document).ready(function() {
+         var owl = $('.gift_owl_carousel');
+         owl.owlCarousel({
+         items: 3,
+         loop: true,
+         margin: 10,
+         nav: true,
+         dots: false,
+         navText : ["<i class='fa fa-arrow-left'></i>","<i class='fa fa-arrow-right'></i>"],
+         autoplay: false,
+         autoplayTimeout: 3000,
+         autoplayHoverPause: true,
+         responsive: {
+         0: {
+            items: 1
+         },
+         769: {
+            items: 2,
+         },
+         992: {
+            items: 3
+         }
+         }
+         });   
+         });
+      </script>
+   </body>
+</html>

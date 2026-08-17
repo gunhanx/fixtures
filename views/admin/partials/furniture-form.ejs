@@ -1,0 +1,29 @@
+<form action="<%= action %>" method="POST" class="admin_form">
+   <div class="admin_form_field">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" value="<%= formData.name %>" required>
+   </div>
+   <div class="admin_form_field">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="5" required><%= formData.description %></textarea>
+   </div>
+   <div class="admin_form_row">
+      <div class="admin_form_field">
+         <label for="price">Price</label>
+         <input type="number" id="price" name="price" value="<%= formData.price %>" min="0" step="0.01" required>
+      </div>
+      <div class="admin_form_field">
+         <label for="category">Category</label>
+         <input type="text" id="category" name="category" value="<%= formData.category %>" required>
+      </div>
+   </div>
+   <div class="admin_form_field">
+      <label for="image">Image Path</label>
+      <input type="text" id="image" name="image" value="<%= formData.image %>" placeholder="/images/example.png" required>
+      <small>Use an existing public image path. File uploads are not enabled yet.</small>
+   </div>
+   <div class="admin_form_actions">
+      <button class="admin_button admin_button--secondary" type="submit"><%= submitLabel %></button>
+      <a class="admin_button admin_button--outline" href="/admin/furnitures">Cancel</a>
+   </div>
+</form>

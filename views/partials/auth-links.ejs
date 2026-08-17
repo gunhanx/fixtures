@@ -1,0 +1,23 @@
+<% if (user) { %>
+   <% if (user.role === 'admin') { %>
+      <li class="<%= itemClass %>">
+         <a class="<%= linkClass %>" href="/admin">Admin</a>
+      </li>
+   <% } %>
+   <li class="<%= itemClass %>">
+      <a class="<%= linkClass %>" href="/my-reservations">My Reservations</a>
+   </li>
+   <li class="<%= itemClass %>">
+      <span class="<%= nameClass %>"><%= user.name %></span>
+   </li>
+   <li class="<%= itemClass %>">
+      <a class="<%= linkClass %>" href="/logout">Logout</a>
+   </li>
+<% } else { %>
+   <li class="<%= itemClass %>">
+      <a class="<%= linkClass %>" href="/login">Login</a>
+   </li>
+   <li class="<%= itemClass %>">
+      <a class="<%= linkClass %>" href="/register">Register</a>
+   </li>
+<% } %>

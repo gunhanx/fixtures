@@ -1,0 +1,31 @@
+<%- include('../partials/auth-header', { title: 'Admin Dashboard' }) %>
+      <section class="admin_section layout_padding">
+         <div class="container">
+            <div class="admin_page_header">
+               <div>
+                  <p class="admin_eyebrow">Administration</p>
+                  <h1>Welcome, <%= user.name %></h1>
+                  <p>Manage the Fixtures furniture catalog.</p>
+               </div>
+            </div>
+            <div class="admin_stats_grid">
+               <article class="admin_stat_card">
+                  <span>Total Furniture</span>
+                  <strong><%= stats.total %></strong>
+               </article>
+               <article class="admin_stat_card admin_stat_card--available">
+                  <span>Available</span>
+                  <strong><%= stats.available %></strong>
+               </article>
+               <article class="admin_stat_card admin_stat_card--reserved">
+                  <span>Reserved</span>
+                  <strong><%= stats.reserved %></strong>
+               </article>
+            </div>
+            <div class="admin_actions">
+               <a class="admin_button admin_button--primary" href="/admin/furnitures">Manage Furniture</a>
+               <a class="admin_button admin_button--secondary" href="/admin/furnitures/new">Add Furniture</a>
+            </div>
+         </div>
+      </section>
+<%- include('../partials/auth-footer') %>

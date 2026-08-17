@@ -1,0 +1,38 @@
+<%- include('partials/auth-header', { title: 'My Reservations' }) %>
+      <section class="furnitures_section furnitures_page layout_padding">
+         <div class="container">
+            <div class="row">
+               <div class="col-sm-12">
+                  <h1 class="furnitures_taital">My Reservations</h1>
+                  <p class="furnitures_text">Furniture you have reserved with Fixtures.</p>
+               </div>
+            </div>
+            <div class="furnitures_section_2">
+               <% if (furnitures.length === 0) { %>
+                  <p class="furnitures_text furniture_empty">You have no furniture reservations yet.</p>
+               <% } else { %>
+                  <div class="furniture_grid">
+                     <% furnitures.forEach((furniture) => { %>
+                        <article class="furniture_card">
+                           <div class="furniture_card_image">
+                              <img src="<%= furniture.image %>" alt="<%= furniture.name %>">
+                           </div>
+                           <div class="furniture_card_body">
+                              <h2 class="furniture_card_title"><%= furniture.name %></h2>
+                              <p class="furniture_card_category"><%= furniture.category %></p>
+                              <p class="furniture_card_price">$<%= Number(furniture.price).toFixed(2) %></p>
+                              <div class="furniture_reservation_actions">
+                                 <span class="furniture_status furniture_status--reserved">Reserved by you</span>
+                                 <form action="/furnitures/<%= furniture._id %>/cancel-reservation" method="POST" class="furniture_reservation_form">
+                                    <button type="submit" class="furniture_cancel_button">Cancel Reservation</button>
+                                 </form>
+                              </div>
+                           </div>
+                        </article>
+                     <% }); %>
+                  </div>
+               <% } %>
+            </div>
+         </div>
+      </section>
+<%- include('partials/auth-footer') %>

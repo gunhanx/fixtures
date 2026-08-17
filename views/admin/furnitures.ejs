@@ -1,0 +1,57 @@
+<%- include('../partials/auth-header', { title: 'Manage Furniture' }) %>
+      <section class="admin_section layout_padding">
+         <div class="container">
+            <div class="admin_panel">
+               <div class="admin_page_header admin_page_header--panel">
+                  <div>
+                     <p class="admin_eyebrow">Administration</p>
+                     <h1>Manage Furniture</h1>
+                     <p>View and maintain the furniture catalog.</p>
+                  </div>
+                  <a class="admin_button admin_button--secondary" href="/admin/furnitures/new">Add Furniture</a>
+               </div>
+               <% if (furnitures.length === 0) { %>
+                  <p class="admin_empty">No furniture records are available.</p>
+               <% } else { %>
+                  <div class="admin_table_wrapper">
+                     <table class="admin_table">
+                        <thead>
+                           <tr>
+                              <th>Image</th>
+                              <th>Name</th>
+                              <th>Category</th>
+                              <th>Price</th>
+                              <th>Status</th>
+                              <th>Actions</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <% furnitures.forEach((furniture) => { %>
+                              <tr>
+                                 <td><img class="admin_furniture_image" src="<%= furniture.image %>" alt="<%= furniture.name %>"></td>
+                                 <td><strong><%= furniture.name %></strong></td>
+                                 <td><%= furniture.category %></td>
+                                 <td>$<%= Number(furniture.price).toFixed(2) %></td>
+                                 <td>
+                                    <span class="admin_status admin_status--<%= furniture.isReserved ? 'reserved' : 'available' %>">
+                                       <%= furniture.isReserved ? 'Reserved' : 'Available' %>
+                                    </span>
+                                 </td>
+                                 <td>
+                                    <div class="admin_row_actions">
+                                       <a class="admin_action_link" href="/admin/furnitures/<%= furniture._id %>/edit">Edit</a>
+                                       <form action="/admin/furnitures/<%= furniture._id %>/delete" method="POST">
+                                          <button class="admin_delete_button" type="submit">Delete</button>
+                                       </form>
+                                    </div>
+                                 </td>
+                              </tr>
+                           <% }); %>
+                        </tbody>
+                     </table>
+                  </div>
+               <% } %>
+            </div>
+         </div>
+      </section>
+<%- include('../partials/auth-footer') %>

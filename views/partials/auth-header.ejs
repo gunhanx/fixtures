@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title><%= title %> | Fixtures</title>
+      <meta name="description" content="">
+      <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css">
+      <link rel="stylesheet" type="text/css" href="/css/style.css">
+      <link rel="stylesheet" href="/css/responsive.css">
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Sen:wght@400;700;800&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+   </head>
+   <body>
+      <div class="header_section">
+         <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+               <a class="navbar-brand" href="/"><img src="/images/logo.png" alt="Fixtures"></a>
+               <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon"></span>
+               </button>
+               <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                  <ul class="navbar-nav ml-auto">
+                     <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                     <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                     <li class="nav-item"><a class="nav-link" href="/furnitures">Furnitures</a></li>
+                     <li class="nav-item"><a class="nav-link" href="/contact">Contact Us</a></li>
+                     <%- include('auth-links', { itemClass: 'nav-item', linkClass: 'nav-link', nameClass: 'nav-link nav_user_name' }) %>
+                  </ul>
+                  <form class="form-inline my-2 my-lg-0">
+                     <div class="call_text">
+                        <ul>
+                           <li><a href="#"><i class="fa fa-phone" aria-hidden="true"></i><span class="padding_left_15">Call : +01 1234567890</span></a></li>
+                           <li><a href="#"><i class="fa fa-map-marker" aria-hidden="true"></i><span class="padding_left_15">Loram ipusm</span></a></li>
+                        </ul>
+                     </div>
+                  </form>
+               </div>
+            </nav>
+            <div class="custome_menu">
+               <ul>
+                  <li><a href="/">Home</a></li>
+                  <li><a href="/about">About</a></li>
+                  <li><a href="/furnitures">Furnitures</a></li>
+                  <li><a href="/contact">Contact Us</a></li>
+                  <%- include('auth-links', { itemClass: '', linkClass: '', nameClass: 'nav_user_name' }) %>
+               </ul>
+            </div>
+         </div>
+      </div>
